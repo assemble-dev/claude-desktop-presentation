@@ -1,0 +1,75 @@
+.animatedList {
+  // Spacing
+  @apply space-y-1;
+}
+
+.listItem {
+  // Display
+  @apply flex items-start;
+  // Spacing
+  @apply pl-6;
+  // Position
+  @apply relative;
+  // Font
+  @apply text-sm md:text-base text-gray-300;
+  // Line height
+  @apply leading-relaxed;
+  // Initial state - hidden
+  opacity: 0;
+  // Transform
+  transform: translateX(-20px) translateY(5px);
+  // Transition - 0.3s ease-out as requested
+  transition: 
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out;
+  
+  &:before {
+    // Content
+    content: '▸';
+    // Position
+    @apply absolute left-0;
+    // Color - Claude orange
+    color: #D97757;
+    // Font
+    @apply text-lg font-bold;
+    // Position adjustment
+    top: 0;
+    // Bullet animation
+    opacity: 0;
+    transform: scale(0.5);
+    transition: 
+      opacity 0.2s ease-out,
+      transform 0.2s ease-out;
+  }
+  
+  &.subItem {
+    // Indent more for sub-items
+    @apply pl-10;
+    
+    &:before {
+      // Different bullet for sub-items
+      content: '•';
+      // Position
+      @apply left-4;
+      // Color
+      @apply text-gray-500;
+      // Size
+      @apply text-base;
+    }
+  }
+  
+  &.visible {
+    // Visible state
+    opacity: 1;
+    // Transform
+    transform: translateX(0) translateY(0);
+    
+    &:before {
+      // Show bullet when item is visible
+      opacity: 1;
+      transform: scale(1);
+      // Slight delay for bullet to appear after text
+      transition-delay: 0.1s;
+    }
+  }
+}

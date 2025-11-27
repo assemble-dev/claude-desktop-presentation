@@ -1,0 +1,562 @@
+.container {
+  // Layout
+  @apply w-full h-screen;
+  // Display  
+  @apply flex flex-col;
+  // Background - dark theme
+  background: linear-gradient(to bottom right, #1A1A1A, #2D2D2D);
+  // Position
+  @apply relative;
+  // Overflow
+  @apply overflow-hidden;
+  // Touch handling
+  touch-action: pan-y pinch-zoom;
+  // Prevent text selection during swipe
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.progressBar {
+  // Position
+  @apply fixed top-0 left-0;
+  // Size
+  @apply h-1;
+  // Style - Claude orange
+  background-color: #D97757;
+  // Animation
+  @apply transition-all duration-300 ease-out;
+  // Z-index
+  @apply z-50;
+}
+
+.slideContent {
+  // Flex
+  @apply flex-1;
+  // Display
+  @apply flex items-center;
+  // Width
+  @apply w-full;
+  // Height
+  @apply h-full;
+  // Padding
+  @apply p-4 md:p-8 lg:p-12;
+}
+
+.slideLayout {
+  // Display
+  @apply flex flex-col lg:flex-row;
+  // Size
+  @apply w-full h-full;
+  // Gap
+  @apply gap-4 lg:gap-8;
+  // Max width
+  @apply max-w-full lg:max-w-7xl mx-auto;
+  
+  &.hasCustomWidth {
+    // Adjust gap when image has custom width
+    @media (min-width: 1024px) {
+      @apply lg:gap-6;
+    }
+  }
+}
+
+.contentSection {
+  // Flex
+  @apply flex-1;
+  // Display
+  @apply flex flex-col justify-start;
+  // Padding
+  @apply lg:pr-8 py-4;
+  // Overflow
+  @apply overflow-y-auto;
+  // Max height
+  @apply max-h-full;
+  // Initial state for animation
+  @apply opacity-0;
+  // Transform
+  transform: translateX(-30px);
+  
+  &.animateIn {
+    // Animation
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+}
+
+.imageSection {
+  // Width
+  @apply w-full lg:w-2/5;
+  // Height
+  @apply h-64 lg:h-full;
+  // Position
+  @apply relative;
+  // Initial state for animation
+  @apply opacity-0;
+  // Transform
+  transform: translateX(30px);
+  
+  &.animateIn {
+    // Animation
+    animation: slideInRight 0.6s ease-out forwards;
+  }
+  
+  // Custom width handling
+  &.customWidth {
+    // Use CSS variable for width on desktop
+    @media (min-width: 1024px) {
+      width: var(--image-width);
+      flex: 0 0 var(--image-width);
+    }
+  }
+}
+
+.imageWrapper {
+  // Size
+  @apply w-full h-full;
+  // Position
+  @apply relative;
+  // Border
+  @apply rounded-2xl overflow-hidden;
+  // Shadow
+  @apply shadow-2xl;
+  // Dark background
+  background-color: #2D2D2D;
+  
+  // Shimmer effect while loading
+  &:not(.imageLoaded) {
+    &::after {
+      content: '';
+      @apply absolute inset-0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+      );
+      animation: shimmer 1.5s infinite;
+    }
+  }
+  
+  // Remove background when loaded
+  &.imageLoaded {
+    @apply bg-transparent;
+  }
+  
+  // Image styling
+  img {
+    @apply w-full h-full;
+    @apply object-cover;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.imageOverlay {
+  // Position
+  @apply absolute inset-0;
+  // Background gradient - very subtle
+  @apply bg-gradient-to-t from-black/10 to-transparent;
+  // Pointer events
+  @apply pointer-events-none;
+  // Z-index
+  @apply z-10;
+}
+
+.slideHeader {
+  // Spacing
+  @apply mb-4;
+}
+
+.title {
+  // Font
+  @apply text-3xl md:text-4xl lg:text-5xl font-bold;
+  // Color - light for dark theme
+  @apply text-gray-100;
+  // Spacing
+  @apply mb-3;
+  // Line height
+  @apply leading-tight;
+  // Font family
+  font-family: Georgia, serif;
+}
+
+.subtitle {
+  // Font
+  @apply text-lg md:text-xl font-medium;
+  // Color - Claude orange
+  color: #D97757;
+  // Line height
+  @apply leading-relaxed;
+}
+
+.slideIntro {
+  // Font
+  @apply text-sm md:text-base;
+  // Color
+  color: #A0A0A0;
+  // Spacing
+  @apply mb-3;
+  // Line height
+  @apply leading-relaxed;
+  // Style
+  @apply italic;
+}
+
+.slideBody {
+  // Background - dark card
+  background-color: rgba(45, 45, 45, 0.9);
+  backdrop-filter: blur(8px);
+  // Border
+  @apply rounded-xl;
+  // Shadow
+  @apply shadow-lg;
+  // Spacing
+  @apply p-4 md:p-6;
+  // Margin
+  @apply mb-3;
+  // Border accent
+  border-left: 4px solid #D97757;
+}
+
+// Code Block Styles
+.codeBlockWrapper {
+  // Remove default slideBody padding when showing code
+  margin: -1rem -1.5rem;
+  @media (min-width: 768px) {
+    margin: -1.5rem;
+  }
+}
+
+.codeBlockHeader {
+  // Background - darker than code area
+  background-color: #1E1E1E;
+  // Border
+  @apply rounded-t-lg;
+  // Padding
+  @apply px-4 py-3;
+  // Display
+  @apply flex items-center gap-3;
+  // Border bottom
+  border-bottom: 1px solid #333;
+}
+
+.codeBlockDots {
+  @apply flex gap-2;
+}
+
+.dot {
+  @apply w-3 h-3 rounded-full;
+}
+
+.codeBlockFilename {
+  // Font
+  @apply text-xs font-mono;
+  // Color
+  color: #808080;
+}
+
+.codeBlock {
+  // Background - VS Code dark theme inspired
+  background-color: #1E1E1E;
+  // Border
+  @apply rounded-b-lg;
+  // Padding
+  @apply p-4 md:p-5;
+  // Font
+  @apply text-sm md:text-base font-mono;
+  // Line height
+  line-height: 1.6;
+  // Overflow
+  @apply overflow-x-auto;
+  // Margin
+  margin: 0;
+  // Text color base
+  color: #D4D4D4;
+  
+  code {
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+  }
+  
+  // Syntax highlighting colors (VS Code Dark+ inspired)
+  :global(.json-key) {
+    color: #9CDCFE; // Light blue for keys
+  }
+  
+  :global(.json-string) {
+    color: #CE9178; // Orange/salmon for string values
+  }
+  
+  :global(.json-bracket) {
+    color: #FFD700; // Gold for brackets
+  }
+  
+  :global(.json-boolean) {
+    color: #569CD6; // Blue for booleans
+  }
+  
+  :global(.json-number) {
+    color: #B5CEA8; // Light green for numbers
+  }
+}
+
+.slideActivity {
+  // Background
+  background-color: rgba(217, 119, 87, 0.15);
+  backdrop-filter: blur(8px);
+  // Border
+  @apply rounded-lg;
+  border-left: 4px solid #D97757;
+  // Spacing
+  @apply p-2 md:p-3;
+  // Margin
+  @apply mt-2 md:mt-3;
+  // Font
+  @apply text-xs md:text-sm;
+  color: #F5F5F5;
+  // Font weight
+  @apply font-medium;
+  // Line height
+  @apply leading-tight;
+  // White space - single line
+  white-space: normal;
+}
+
+.activityQuestion {
+  // Font
+  @apply text-sm md:text-base;
+  color: #A0A0A0;
+  // Style
+  @apply italic;
+  // Margin
+  @apply mt-3 md:mt-4;
+  // Line height
+  @apply leading-relaxed;
+}
+
+.navigation {
+  // Position
+  @apply fixed bottom-8 left-1/2;
+  // Transform
+  transform: translateX(-50%);
+  // Display
+  @apply flex items-center gap-4;
+  // Background - dark
+  background-color: rgba(45, 45, 45, 0.95);
+  backdrop-filter: blur(8px);
+  @apply rounded-full;
+  // Shadow
+  @apply shadow-xl;
+  // Spacing
+  @apply px-6 py-3;
+  // Z-index
+  @apply z-40;
+  // Transition
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  
+  &.visible {
+    @apply opacity-100;
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  &.hidden {
+    @apply opacity-0 pointer-events-none;
+    transform: translateX(-50%) translateY(1rem);
+  }
+}
+
+.navButton {
+  // Size
+  @apply w-12 h-12;
+  // Display
+  @apply flex items-center justify-center;
+  // Style
+  @apply rounded-full;
+  // Colors - Claude orange
+  background-color: #D97757;
+  @apply text-white;
+  // Hover
+  &:hover {
+    background-color: #C45A3A;
+  }
+  // Active
+  @apply active:scale-95;
+  // Transition
+  @apply transition-all duration-200;
+  // Disabled
+  @apply disabled:bg-gray-600 disabled:cursor-not-allowed;
+  // Font
+  @apply text-xl font-bold;
+  // Shadow
+  @apply shadow-md hover:shadow-lg;
+}
+
+.slideNumber {
+  // Font
+  @apply text-sm font-semibold;
+  // Color
+  @apply text-gray-300;
+  // Spacing
+  @apply mx-3;
+  // Min width
+  @apply min-w-[60px] text-center;
+}
+
+// Cover slide styles
+.coverSlide {
+  // Size
+  @apply w-full h-full;
+  // Display
+  @apply flex flex-col items-center justify-center;
+  // Text align
+  @apply text-center;
+  // Padding
+  @apply px-8;
+  // Initial state for animation
+  @apply opacity-0;
+  // Transform
+  transform: translateY(20px);
+  
+  &.animateIn {
+    // Animation
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+}
+
+.coverTitle {
+  // Font
+  @apply text-5xl md:text-7xl lg:text-8xl font-extrabold;
+  // Color - Claude orange
+  color: #D97757;
+  // Spacing
+  @apply mb-8;
+  // Line height
+  @apply leading-tight;
+  // Letter spacing
+  @apply tracking-tight;
+  // Font family
+  font-family: Georgia, serif;
+}
+
+.coverThumbnail {
+  // Margin
+  @apply mb-16 bg-transparent;
+  // Display
+  @apply flex items-center justify-center;
+  // Border
+  @apply rounded-2xl overflow-hidden;
+  // Shadow
+  // Padding
+  @apply p-2;
+}
+
+.coverThumbnailImage {
+  // Border
+  @apply rounded-xl;
+  // Size
+  @apply w-auto h-auto max-w-full max-h-80;
+  // Object fit
+  object-fit: contain;
+}
+
+.coverSubtitle {
+  // Font
+  @apply text-xl md:text-2xl lg:text-3xl font-normal;
+  // Color
+  @apply text-gray-400;
+  // Line height
+  @apply leading-relaxed;
+  // Letter spacing
+  @apply tracking-wide;
+}
+
+// Animation for cover slide
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Animations
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Touch device indicators
+@media (pointer: coarse) {
+  .navigation {
+    // Slightly larger touch targets on touch devices
+    @apply pb-4 pt-4;
+  }
+  
+  .navButton {
+    // Larger touch target
+    @apply w-14 h-14;
+    // Bigger font
+    @apply text-2xl;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 1024px) {
+  .slideLayout {
+    // Stack vertically on smaller screens
+    @apply flex-col;
+  }
+  
+  .imageSection {
+    // Adjust height on mobile
+    @apply h-32 md:h-48;
+    // Order
+    @apply order-first;
+    // Margin
+    @apply mb-4;
+  }
+  
+  .contentSection {
+    // Remove padding on mobile
+    @apply pr-0;
+    // Adjust padding
+    @apply py-2;
+  }
+  
+  .slideIntro {
+    // Smaller font on mobile
+    @apply text-xs;
+    // Less margin
+    @apply mb-3;
+  }
+  
+  .slideBody {
+    // Less padding on mobile
+    @apply p-3;
+  }
+}
